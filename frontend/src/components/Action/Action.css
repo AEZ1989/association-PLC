@@ -1,0 +1,176 @@
+.actions-section {
+    padding: 110px 25px;
+
+    background-color: #faf3f6;
+}
+
+.actions-container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================
+   TITRE
+========================= */
+
+.section-heading {
+    max-width: 750px;
+
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    margin-bottom: 15px;
+
+    color: #1f2937;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(35px, 4vw, 52px);
+
+    line-height: 1.15;
+}
+
+.section-heading > p {
+    color: #666666;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   GRILLE
+========================= */
+
+.actions-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 25px;
+}
+
+
+/* =========================
+   CARTE
+========================= */
+
+.action-card {
+    overflow: hidden;
+
+    background-color: #ffffff;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
+.action-image {
+    height: 210px;
+
+    overflow: hidden;
+}
+
+.action-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.action-image .image-placeholder {
+    height: 100%;
+
+    border-radius: 0;
+}
+
+.action-image .image-placeholder span {
+    margin-bottom: 10px;
+
+    font-size: 35px;
+}
+
+
+/* =========================
+   CONTENU
+========================= */
+
+.action-content {
+    padding: 25px;
+}
+
+.action-content h3 {
+    margin-bottom: 12px;
+
+    color: #8d1f3d;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 23px;
+}
+
+.action-content p {
+    color: #666666;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   TABLETTE
+========================= */
+
+@media (max-width: 900px) {
+
+    .actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .actions-section {
+        padding: 70px 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 36px;
+    }
+
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
