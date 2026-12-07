@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import "./Contact.css";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+
 
 function Contact() {
 
@@ -12,7 +14,9 @@ function Contact() {
         message: ""
     });
 
-    const [status, setStatus] = useState("");
+    const [status, setStatus] = useState(null);
+
+    const [isSending, setIsSending] = useState(false);
 
     const handleChange = (event) => {
 
@@ -24,53 +28,64 @@ function Contact() {
         });
     };
 
-const handleSubmit = async (event) => {
+    const handleSubmit = async (event) => {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    setStatus("Envoi du message...");
+        setIsSending(true);
 
-    try {
+        setStatus(null);
 
-        const response = await fetch(
-            "http://localhost:4000/api/contact",
-            {
-                method: "POST",
+        try {
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+            const response = await fetch(
+                `${API_URL}/api/contact`,
+                {
+                    method: "POST",
 
-                body: JSON.stringify(formData)
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(data.message || "Une erreur est survenue.");
             }
-        );
 
-        const data = await response.json();
+            setStatus({
+                type: "success",
+                text: data.message || "Votre message a bien été envoyé."
+            });
 
-        if (!response.ok) {
-            throw new Error(data.message || "Une erreur est survenue.");
+            setFormData({
+                name: "",
+                email: "",
+                subject: "",
+                message: ""
+            });
+
+        } catch (error) {
+
+            console.error("Erreur d'envoi du formulaire :", error);
+
+            setStatus({
+                type: "error",
+                text:
+                    error instanceof TypeError
+                        ? "Impossible de joindre le serveur. Vérifiez votre connexion."
+                        : error.message
+            });
+
+        } finally {
+
+            setIsSending(false);
         }
-
-        console.log("Réponse du serveur :", data);
-
-        setStatus("Votre message a bien été envoyé.");
-
-        setFormData({
-            name: "",
-            email: "",
-            subject: "",
-            message: ""
-        });
-
-    } catch (error) {
-
-        console.error("Erreur :", error);
-
-        setStatus(
-            "Impossible d'envoyer le message. Veuillez réessayer."
-        );
-    }
-};
+    };
 
     return (
 
@@ -230,15 +245,20 @@ const handleSubmit = async (event) => {
                         <button
                             type="submit"
                             className="contact-submit"
+                            disabled={isSending}
                         >
-                            Envoyer le message
+                            {isSending ? "Envoi en cours..." : "Envoyer le message"}
                         </button>
 
 
                         {status && (
 
-                            <p className="form-status">
-                                {status}
+                            <p
+                                className={`form-status form-status--${status.type}`}
+                                role="status"
+                                aria-live="polite"
+                            >
+                                {status.text}
                             </p>
 
                         )}

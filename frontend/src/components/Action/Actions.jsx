@@ -8,25 +8,19 @@ function Actions() {
             title: "Dons alimentaires",
             description:
                 "Distribution de denrées alimentaires aux personnes dans le besoin.",
-            image: "/images/dons-alimentaires.jpg"
+            image: "https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?w=800&h=600&fit=crop&fm=png"
         },
         {
             title: "Kits scolaires",
             description:
                 "Soutien à l'éducation des enfants et des jeunes.",
-            image: "/images/kits-scolaires.jpg"
+            image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop&fm=png"
         },
         {
             title: "À la rencontre des démunis",
             description:
                 "Partage de repas chauds avec les personnes dans le besoin.",
-            image: "/images/repas-solidaires.jpg"
-        },
-        {
-            title: "Actions culturelles",
-            description:
-                "Promotion des arts, des artistes et création de spectacles.",
-            image: "/images/actions-culturelles.jpg"
+            image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&h=600&fit=crop&fm=png"
         }
     ];
 

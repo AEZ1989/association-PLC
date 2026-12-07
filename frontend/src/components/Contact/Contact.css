@@ -205,6 +205,14 @@
     transform: translateY(-2px);
 }
 
+.contact-submit:disabled {
+    background-color: #b56d81;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
 
 /* =========================
    MESSAGE STATUS
@@ -218,6 +226,14 @@
     color: #8d1f3d;
 
     font-size: 14px;
+}
+
+.form-status--success {
+    color: #1f7a45;
+}
+
+.form-status--error {
+    color: #b02a37;
 }
 
 

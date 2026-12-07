@@ -58,7 +58,7 @@ function About() {
 
                     <img
                         className="about-photo"
-                        src="/images/association.jpg"
+                        src="/images/association.png"
                         alt="Les membres de l’association Pour l’Amour du Christ"
                         onError={(event) => {
                             event.currentTarget.style.display = "none";

@@ -1,36 +1,30 @@
 import "./Gallery.css";
 
+// URL de la vidéo hébergée sur un stockage externe (base de données, CDN, bucket…)
+const VIDEO_URL = "https://media.w3.org/2010/05/sintel/trailer.mp4";
+
+// Image affichée avant la lecture de la vidéo
+const VIDEO_POSTER =
+    "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1200&h=800&fit=crop&fm=png";
+
 function Gallery() {
     const galleryItems = [
         {
             id: 1,
-            title: "Distribution alimentaire",
-            image: "/images/galerie-1.jpg",
+            type: "video",
+            title: "Vie de l'association",
+            video: VIDEO_URL,
+            poster: VIDEO_POSTER,
         },
         {
             id: 2,
-            title: "Distribution de kits scolaires",
-            image: "/images/galerie-2.jpg",
+            title: "Distribution alimentaire",
+            image: "/images/galerie-1.jpg",
         },
         {
             id: 3,
             title: "Actions solidaires",
             image: "/images/galerie-3.jpg",
-        },
-        {
-            id: 4,
-            title: "Distribution Alimentaire",
-            image: "/images/galerie-4.jpg",
-        },
-        {
-            id: 5,
-            title: "Partage de repas chaud",
-            image: "/images/galerie-5.jpg",
-        },
-        {
-            id: 6,
-            title: "Vie de l'association",
-            image: "/images/galerie-6.jpg",
         },
     ];
 
@@ -55,16 +49,33 @@ function Gallery() {
 
                 <div className="gallery-grid">
                     {galleryItems.map((item) => (
-                        <div className="gallery-item" key={item.id}>
-                            <img src={item.image} alt={item.title}
-                                onError={(event) => {
-                                    event.currentTarget.style.display = "none";
-                                    event.currentTarget.nextElementSibling.style.display = "flex";
-                                }} />
-                            <div className="gallery-placeholder" style={{ display: "none" }}>
-                                <span className="gallery-icon">♡</span>
-                                <p>{item.title}</p>
-                            </div>
+                        <div
+                            className={`gallery-item${item.type === "video" ? " gallery-item--video" : ""}`}
+                            key={item.id}
+                        >
+                            {item.type === "video" ? (
+                                <video
+                                    className="gallery-video"
+                                    src={item.video}
+                                    poster={item.poster}
+                                    controls
+                                    playsInline
+                                    preload="metadata"
+                                    aria-label={item.title}
+                                />
+                            ) : (
+                                <>
+                                    <img src={item.image} alt={item.title}
+                                        onError={(event) => {
+                                            event.currentTarget.style.display = "none";
+                                            event.currentTarget.nextElementSibling.style.display = "flex";
+                                        }} />
+                                    <div className="gallery-placeholder" style={{ display: "none" }}>
+                                        <span className="gallery-icon">♡</span>
+                                        <p>{item.title}</p>
+                                    </div>
+                                </>
+                            )}
 
                         </div>
                     ))}
